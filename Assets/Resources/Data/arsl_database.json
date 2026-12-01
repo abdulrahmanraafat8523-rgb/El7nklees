@@ -1,0 +1,890 @@
+{
+    "letters":  [
+                    {
+                        "id":  "letter_alef",
+                        "category":  0,
+                        "characterOrText":  "ا",
+                        "displayName":  "حرف الألف",
+                        "description":  "رفع الإبهام للأعلى مع إغلاق باقي الأصابع في قبضة اليد.",
+                        "handShapeHint":  "قبضة مغلقة + إبهام للأعلى",
+                        "imageResourcePath":  "Signs/Letters/letter_alef",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "أ",
+                                        "إ",
+                                        "آ"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_baa",
+                        "category":  0,
+                        "characterOrText":  "ب",
+                        "displayName":  "حرف الباء",
+                        "description":  "رفع الإصبع السبابة للأعلى بشكل مستقيم مع ثني باقي الأصابع.",
+                        "handShapeHint":  "سبابة مستقيمة للأعلى",
+                        "imageResourcePath":  "Signs/Letters/letter_baa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_taa",
+                        "category":  0,
+                        "characterOrText":  "ت",
+                        "displayName":  "حرف التاء",
+                        "description":  "رفع السبابة والوسطى متلاصقتين للأعلى مع ثني باقي الأصابع والإبهام.",
+                        "handShapeHint":  "إصبعان متلاصقان للأعلى (سبابة ووسطى)",
+                        "imageResourcePath":  "Signs/Letters/letter_taa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_thaa",
+                        "category":  0,
+                        "characterOrText":  "ث",
+                        "displayName":  "حرف الثاء",
+                        "description":  "رفع ثلاثة أصابع متقاربة (السبابة والوسطى والبنصر) للأعلى مع ضم الإبهام والخنصر.",
+                        "handShapeHint":  "ثلاثة أصابع متقاربة للأعلى",
+                        "imageResourcePath":  "Signs/Letters/letter_thaa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_jeem",
+                        "category":  0,
+                        "characterOrText":  "ج",
+                        "displayName":  "حرف الجيم",
+                        "description":  "تقويس الأصابع الأربعة بشكل قوس نصف دائري وتوجيه الإبهام للداخل مقابلها كالنقطة.",
+                        "handShapeHint":  "قوس باليد + إبهام داخلي (نقطة الجيم)",
+                        "imageResourcePath":  "Signs/Letters/letter_jeem",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "pulse_in"
+                    },
+                    {
+                        "id":  "letter_haa",
+                        "category":  0,
+                        "characterOrText":  "ح",
+                        "displayName":  "حرف الحاء",
+                        "description":  "تقويس الأصابع الأربعة كقوس مفتوح مع إبعاد الإبهام للخارج (بدون نقطة).",
+                        "handShapeHint":  "قوس مفتوح بدون نقطة",
+                        "imageResourcePath":  "Signs/Letters/letter_haa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_khaa",
+                        "category":  0,
+                        "characterOrText":  "خ",
+                        "displayName":  "حرف الخاء",
+                        "description":  "تقويس الأصابع الأربعة مع رفع الإبهام عالياً فوق القوس ليمثل النقطة العلوية.",
+                        "handShapeHint":  "قوس + إبهام مرفوع أعلى القوس",
+                        "imageResourcePath":  "Signs/Letters/letter_khaa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_dal",
+                        "category":  0,
+                        "characterOrText":  "د",
+                        "displayName":  "حرف الدال",
+                        "description":  "تقويس السبابة والإبهام بالاتجاه الجانبي على شكل حرف د مع إغلاق باقي الأصابع.",
+                        "handShapeHint":  "زاوية د بالسبابة والإبهام",
+                        "imageResourcePath":  "Signs/Letters/letter_dal",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_thal",
+                        "category":  0,
+                        "characterOrText":  "ذ",
+                        "displayName":  "حرف الذال",
+                        "description":  "نفس شكل حرف الدال مع رفع الوسطى فوق السبابة وتحريك اليد حركة خفيفة للأمام للدلالة على النقطة.",
+                        "handShapeHint":  "شكل د + وسطى مرفوعة وحركة للأمام",
+                        "imageResourcePath":  "Signs/Letters/letter_thal",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "nudge_forward"
+                    },
+                    {
+                        "id":  "letter_raa",
+                        "category":  0,
+                        "characterOrText":  "ر",
+                        "displayName":  "حرف الراء",
+                        "description":  "تقويس السبابة للأسفل والأمام كالخطاف مع إغلاق الإبهام وباقي الأصابع.",
+                        "handShapeHint":  "سبابة مقوسة للأسفل (خطاف)",
+                        "imageResourcePath":  "Signs/Letters/letter_raa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_zay",
+                        "category":  0,
+                        "characterOrText":  "ز",
+                        "displayName":  "حرف الزاي",
+                        "description":  "نفس خطاف الراء مع رفع الإبهام للأعلى وإزاحة خفيفة لتمييز النقطة.",
+                        "handShapeHint":  "خطاف الراء + إبهام مرفوع وحركة جانبية",
+                        "imageResourcePath":  "Signs/Letters/letter_zay",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "shake_small"
+                    },
+                    {
+                        "id":  "letter_seen",
+                        "category":  0,
+                        "characterOrText":  "س",
+                        "displayName":  "حرف السين",
+                        "description":  "رفع الكف مفروداً مع ضم الأصابع الأربعة متلاصقة والإبهام على الجانب.",
+                        "handShapeHint":  "كف مفرود وأصابع متلاصقة",
+                        "imageResourcePath":  "Signs/Letters/letter_seen",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_sheen",
+                        "category":  0,
+                        "characterOrText":  "ش",
+                        "displayName":  "حرف الشين",
+                        "description":  "بسط الأصابع الخمسة متباعدة مع تقويس واضح للأمام مثل الشوكة.",
+                        "handShapeHint":  "5 أصابع متباعدة ومقوسة للأمام",
+                        "imageResourcePath":  "Signs/Letters/letter_sheen",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_sad",
+                        "category":  0,
+                        "characterOrText":  "ص",
+                        "displayName":  "حرف الصاد",
+                        "description":  "إمالة الكف أفقياً في قبضة مضمومة مع إخفاء الإبهام بمحاذاة الأصابع.",
+                        "handShapeHint":  "قبضة مائلة أفقياً",
+                        "imageResourcePath":  "Signs/Letters/letter_sad",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_dad",
+                        "category":  0,
+                        "characterOrText":  "ض",
+                        "displayName":  "حرف الضاد",
+                        "description":  "قبضة مغلقة مع مد الإبهام أفقياً للجانب.",
+                        "handShapeHint":  "قبضة + إبهام أفقي للجانب",
+                        "imageResourcePath":  "Signs/Letters/letter_dad",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_taa_heavy",
+                        "category":  0,
+                        "characterOrText":  "ط",
+                        "displayName":  "حرف الطاء",
+                        "description":  "تشكيل حلقة بالوسطى والإبهام مع رفع السبابة عمودياً للأعلى مثل عصا الطاء.",
+                        "handShapeHint":  "حلقة بالوسطى والإبهام + سبابة رأسية",
+                        "imageResourcePath":  "Signs/Letters/letter_taa_heavy",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_thaa_heavy",
+                        "category":  0,
+                        "characterOrText":  "ظ",
+                        "displayName":  "حرف الظاء",
+                        "description":  "حلقة بالبنصر والإبهام مع رفع السبابة والوسطى معاً وإبراز حركة خفيفة لنقطة الظاء.",
+                        "handShapeHint":  "شكل ط + إصبع مرفوع إضافي للنقطة",
+                        "imageResourcePath":  "Signs/Letters/letter_thaa_heavy",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "nudge_forward"
+                    },
+                    {
+                        "id":  "letter_ain",
+                        "category":  0,
+                        "characterOrText":  "ع",
+                        "displayName":  "حرف العين",
+                        "description":  "توجيه السبابة والوسطى والإبهام للأمام بشكل أفقي جانبي.",
+                        "handShapeHint":  "أصابع ممتدة أفقياً للجانب",
+                        "imageResourcePath":  "Signs/Letters/letter_ain",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_ghain",
+                        "category":  0,
+                        "characterOrText":  "غ",
+                        "displayName":  "حرف الغين",
+                        "description":  "نفس وضع العين الجانبي مع رفع الإبهام للأعلى أو تفريق الأصابع.",
+                        "handShapeHint":  "أصابع أفقية + إبهام مرفوع",
+                        "imageResourcePath":  "Signs/Letters/letter_ghain",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "pulse_in"
+                    },
+                    {
+                        "id":  "letter_faa",
+                        "category":  0,
+                        "characterOrText":  "ف",
+                        "displayName":  "حرف الفاء",
+                        "description":  "ضم أطراف الأصابع مع الإبهام للأمام مع إمالة خفيفة للقبضة.",
+                        "handShapeHint":  "قبضة مائلة بالأصابع المضمومة",
+                        "imageResourcePath":  "Signs/Letters/letter_faa",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_qaf",
+                        "category":  0,
+                        "characterOrText":  "ق",
+                        "displayName":  "حرف القاف",
+                        "description":  "إغلاق القبضة للأمام مع إبراز أطراف الأصابع المضمومة.",
+                        "handShapeHint":  "قبضة مغلقة للأمام",
+                        "imageResourcePath":  "Signs/Letters/letter_qaf",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_kaf",
+                        "category":  0,
+                        "characterOrText":  "ك",
+                        "displayName":  "حرف الكاف",
+                        "description":  "بسط الأصابع الأربعة عمودياً متلاصقة مع ثني الإبهام أفقياً داخل راحة اليد.",
+                        "handShapeHint":  "4 أصابع متلاصقة + إبهام على راحة اليد",
+                        "imageResourcePath":  "Signs/Letters/letter_kaf",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_lam",
+                        "category":  0,
+                        "characterOrText":  "ل",
+                        "displayName":  "حرف اللام",
+                        "description":  "رفع السبابة عمودياً ومد الإبهام أفقياً بزاوية قائمة مثل شكل L.",
+                        "handShapeHint":  "سبابة للأعلى + إبهام أفقي (زاوية قائمة)",
+                        "imageResourcePath":  "Signs/Letters/letter_lam",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_meem",
+                        "category":  0,
+                        "characterOrText":  "م",
+                        "displayName":  "حرف الميم",
+                        "description":  "قلب اليد للأسفل وتوجيه ثلاثة أصابع (السبابة والوسطى والبنصر) نحو الأسفل.",
+                        "handShapeHint":  "3 أصابع متجهة للأسفل",
+                        "imageResourcePath":  "Signs/Letters/letter_meem",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_noon",
+                        "category":  0,
+                        "characterOrText":  "ن",
+                        "displayName":  "حرف النون",
+                        "description":  "تقويس الكف والأصابع أفقياً على شكل حوض أو طبق مفتوح للأعلى.",
+                        "handShapeHint":  "كف مقوس أفقياً للأعلى كالحوض",
+                        "imageResourcePath":  "Signs/Letters/letter_noon",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_haa_end",
+                        "category":  0,
+                        "characterOrText":  "ه",
+                        "displayName":  "حرف الهاء",
+                        "description":  "إغلاق القبضة بشكل دائري متماسك باتجاه الأمام.",
+                        "handShapeHint":  "قبضة مضمومة للأمام",
+                        "imageResourcePath":  "Signs/Letters/letter_haa_end",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_waw",
+                        "category":  0,
+                        "characterOrText":  "و",
+                        "displayName":  "حرف الواو",
+                        "description":  "إمالة الكف والقبضة أفقياً لتمثيل شكل حرف الواو.",
+                        "handShapeHint":  "قبضة مائلة أفقياً",
+                        "imageResourcePath":  "Signs/Letters/letter_waw",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "ؤ"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_yaa",
+                        "category":  0,
+                        "characterOrText":  "ي",
+                        "displayName":  "حرف الياء",
+                        "description":  "فرد الخنصر والإبهام للأطراف وثني الأصابع الثلاثة الوسطى داخل اليد.",
+                        "handShapeHint":  "إبهام وخنصر ممدودان للأطراف",
+                        "imageResourcePath":  "Signs/Letters/letter_yaa",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "ى",
+                                        "ئ"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "letter_taa_marbuta",
+                        "category":  0,
+                        "characterOrText":  "ة",
+                        "displayName":  "التاء المربوطة",
+                        "description":  "ضم أطراف الأصابع مثل الهاء مع إمالة عمودية وحركة خفيفة لتمييز النقطتين.",
+                        "handShapeHint":  "برعم عمودي + حركة خفيفة",
+                        "imageResourcePath":  "Signs/Letters/letter_taa_marbuta",
+                        "videoFileName":  "",
+                        "aliases":  [
+
+                                    ],
+                        "isDynamicMotion":  true,
+                        "motionStyle":  "shake_small"
+                    },
+                    {
+                        "id":  "letter_lam_alef",
+                        "category":  0,
+                        "characterOrText":  "لا",
+                        "displayName":  "حرف لا",
+                        "description":  "رفع السبابة والخنصر للأعلى مع ثني الوسطى والبنصر والإبهام في منتصف الكف.",
+                        "handShapeHint":  "سبابة وخنصر مرفوعان للأعلى",
+                        "imageResourcePath":  "Signs/Letters/letter_lam_alef",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "لأ",
+                                        "لإ",
+                                        "لآ"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    }
+                ],
+    "numbers":  [
+                    {
+                        "id":  "num_0",
+                        "category":  1,
+                        "characterOrText":  "0",
+                        "displayName":  "رقم صفر (0)",
+                        "description":  "تشكيل دائرة مغلقة بملامسة أطراف الأصابع كلها مع طرف الإبهام.",
+                        "handShapeHint":  "دائرة مغلقة بالأصابع",
+                        "imageResourcePath":  "Signs/Numbers/num_0",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٠",
+                                        "صفر"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_1",
+                        "category":  1,
+                        "characterOrText":  "1",
+                        "displayName":  "رقم واحد (1)",
+                        "description":  "رفع إصبع السبابة فقط للأعلى مع إغلاق باقي الأصابع.",
+                        "handShapeHint":  "إصبع واحد (السبابة)",
+                        "imageResourcePath":  "Signs/Numbers/num_1",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "١",
+                                        "واحد"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_2",
+                        "category":  1,
+                        "characterOrText":  "2",
+                        "displayName":  "رقم اثنان (2)",
+                        "description":  "رفع السبابة والوسطى للأعلى منفرجتين على شكل رقم 2 (علامة V).",
+                        "handShapeHint":  "إصبعان منفرجان (V)",
+                        "imageResourcePath":  "Signs/Numbers/num_2",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٢",
+                                        "اثنان"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_3",
+                        "category":  1,
+                        "characterOrText":  "3",
+                        "displayName":  "رقم ثلاثة (3)",
+                        "description":  "رفع الإبهام والسبابة والوسطى للأعلى مع ثني البنصر والخنصر.",
+                        "handShapeHint":  "الإبهام + السبابة + الوسطى",
+                        "imageResourcePath":  "Signs/Numbers/num_3",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٣",
+                                        "ثلاثة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_4",
+                        "category":  1,
+                        "characterOrText":  "4",
+                        "displayName":  "رقم أربعة (4)",
+                        "description":  "رفع الأصابع الأربعة متباعدة مع ثني الإبهام داخل راحة اليد.",
+                        "handShapeHint":  "4 أصابع مفرودة متباعدة",
+                        "imageResourcePath":  "Signs/Numbers/num_4",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٤",
+                                        "أربعة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_5",
+                        "category":  1,
+                        "characterOrText":  "5",
+                        "displayName":  "رقم خمسة (5)",
+                        "description":  "بسط الكف بالكامل وفتح جميع الأصابع الخمسة متباعدة.",
+                        "handShapeHint":  "كف مفتوح (5 أصابع)",
+                        "imageResourcePath":  "Signs/Numbers/num_5",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٥",
+                                        "خمسة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_6",
+                        "category":  1,
+                        "characterOrText":  "6",
+                        "displayName":  "رقم ستة (6)",
+                        "description":  "ملامسة طرف الإبهام لطرف الخنصر مع رفع الأصابع الثلاثة الأخرى.",
+                        "handShapeHint":  "تلامس الإبهام والخنصر + 3 أصابع",
+                        "imageResourcePath":  "Signs/Numbers/num_6",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٦",
+                                        "ستة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_7",
+                        "category":  1,
+                        "characterOrText":  "7",
+                        "displayName":  "رقم سبعة (7)",
+                        "description":  "ملامسة طرف الإبهام لطرف البنصر مع رفع السبابة والوسطى والخنصر.",
+                        "handShapeHint":  "تلامس الإبهام والبنصر",
+                        "imageResourcePath":  "Signs/Numbers/num_7",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٧",
+                                        "سبعة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_8",
+                        "category":  1,
+                        "characterOrText":  "8",
+                        "displayName":  "رقم ثمانية (8)",
+                        "description":  "ملامسة طرف الإبهام لطرف الوسطى مع رفع السبابة والبنصر والخنصر.",
+                        "handShapeHint":  "تلامس الإبهام والوسطى",
+                        "imageResourcePath":  "Signs/Numbers/num_8",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٨",
+                                        "ثمانية"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    },
+                    {
+                        "id":  "num_9",
+                        "category":  1,
+                        "characterOrText":  "9",
+                        "displayName":  "رقم تسعة (9)",
+                        "description":  "ملامسة طرف الإبهام لطرف السبابة مع رفع الوسطى والبنصر والخنصر.",
+                        "handShapeHint":  "تلامس الإبهام والسبابة",
+                        "imageResourcePath":  "Signs/Numbers/num_9",
+                        "videoFileName":  "",
+                        "aliases":  [
+                                        "٩",
+                                        "تسعة"
+                                    ],
+                        "isDynamicMotion":  false,
+                        "motionStyle":  "static_hold"
+                    }
+                ],
+    "words":  [
+
+              ],
+    "videoLessons":  [
+
+                     ],
+    "days":  [
+                 {
+                     "id":  "day_saturday",
+                     "category":  3,
+                     "characterOrText":  "السبت",
+                     "displayName":  "يوم السبت",
+                     "description":  "الإشارة إلى الخد الأيمن بالسبابة مع ثني باقي الأصابع.",
+                     "handShapeHint":  "إشارة السبابة على الخد الأيمن",
+                     "imageResourcePath":  "Signs/Days/day_saturday",
+                     "videoFileName":  "ايام_الاسبوع/السبت.mp4",
+                     "aliases":  [
+                                     "يوم السبت"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_sunday",
+                     "category":  3,
+                     "characterOrText":  "الأحد",
+                     "displayName":  "يوم الأحد",
+                     "description":  "مد السبابة أفقياً أمام الصدر باتجاه المنتصف.",
+                     "handShapeHint":  "سبابة أفقية أمام الصدر",
+                     "imageResourcePath":  "Signs/Days/day_sunday",
+                     "videoFileName":  "ايام_الاسبوع/الأحد.mp4",
+                     "aliases":  [
+                                     "يوم الأحد",
+                                     "الاحد"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_monday",
+                     "category":  3,
+                     "characterOrText":  "الاثنين",
+                     "displayName":  "يوم الاثنين",
+                     "description":  "رفع الكف مفتوحة عمودياً بجانب الجبهة من الجانب.",
+                     "handShapeHint":  "كف مفتوحة مرفوعة بجانب الجبهة",
+                     "imageResourcePath":  "Signs/Days/day_monday",
+                     "videoFileName":  "ايام_الاسبوع/الاثنين.mp4",
+                     "aliases":  [
+                                     "يوم الاثنين",
+                                     "الأثنين"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_tuesday",
+                     "category":  3,
+                     "characterOrText":  "الثلاثاء",
+                     "displayName":  "يوم الثلاثاء",
+                     "description":  "بسط اليد أفقياً أمام الصدر مع توجيه باطن الكف للأعلى.",
+                     "handShapeHint":  "كف مبسوطة للأعلى أمام الصدر",
+                     "imageResourcePath":  "Signs/Days/day_tuesday",
+                     "videoFileName":  "ايام_الاسبوع/الثلاثاء.mp4",
+                     "aliases":  [
+                                     "يوم الثلاثاء"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_wednesday",
+                     "category":  3,
+                     "characterOrText":  "الأربعاء",
+                     "displayName":  "يوم الأربعاء",
+                     "description":  "مد اليدين للأمام أمام الجسم مع ضم الأصابع قليلاً للأعلى.",
+                     "handShapeHint":  "كلتا اليدين ممدودتان للأمام",
+                     "imageResourcePath":  "Signs/Days/day_wednesday",
+                     "videoFileName":  "ايام_الاسبوع/الأربعاء.mp4",
+                     "aliases":  [
+                                     "يوم الأربعاء",
+                                     "الاربعاء"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_thursday",
+                     "category":  3,
+                     "characterOrText":  "الخميس",
+                     "displayName":  "يوم الخميس",
+                     "description":  "ثني السبابة وملامسة الجبهة أو الحاجب من الجانب.",
+                     "handShapeHint":  "سبابة مثنية تلامس الجبهة",
+                     "imageResourcePath":  "Signs/Days/day_thursday",
+                     "videoFileName":  "ايام_الاسبوع/الخميس.mp4",
+                     "aliases":  [
+                                     "يوم الخميس"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 },
+                 {
+                     "id":  "day_friday",
+                     "category":  3,
+                     "characterOrText":  "الجمعة",
+                     "displayName":  "يوم الجمعة",
+                     "description":  "رفع الذقن قليلاً والإشارة بالسبابة نحو الذقن أو أسفله من الجانب.",
+                     "handShapeHint":  "السبابة تشير نحو الذقن",
+                     "imageResourcePath":  "Signs/Days/day_friday",
+                     "videoFileName":  "ايام_الاسبوع/الجمعة.mp4",
+                     "aliases":  [
+                                     "يوم الجمعة"
+                                 ],
+                     "isDynamicMotion":  true,
+                     "motionStyle":  "static_hold"
+                 }
+             ],
+    "family":  [
+                   {
+                       "id":  "family_father",
+                       "category":  4,
+                       "characterOrText":  "أب",
+                       "displayName":  "الأب",
+                       "description":  "فيديو إشارة كلمة (أب) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "تحريك اليد عند الذقن (أب)",
+                       "imageResourcePath":  "Signs/Family/family_01",
+                       "videoFileName":  "العائله/أب.mp4",
+                       "aliases":  [
+                                       "اب",
+                                       "الأب",
+                                       "الاب",
+                                       "والد"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_mother",
+                       "category":  4,
+                       "characterOrText":  "أم",
+                       "displayName":  "الأم",
+                       "description":  "فيديو إشارة كلمة (أم) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الأم بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_02",
+                       "videoFileName":  "العائله/أم.mp4",
+                       "aliases":  [
+                                       "ام",
+                                       "الأم",
+                                       "الام",
+                                       "والدة"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_son",
+                       "category":  4,
+                       "characterOrText":  "ابن",
+                       "displayName":  "الابن",
+                       "description":  "فيديو إشارة كلمة (ابن) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الابن بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_03",
+                       "videoFileName":  "العائله/ابن.mp4",
+                       "aliases":  [
+                                       "الابن",
+                                       "ولد"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_daughter",
+                       "category":  4,
+                       "characterOrText":  "ابنة",
+                       "displayName":  "الابنة",
+                       "description":  "فيديو إشارة كلمة (ابنة) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الابنة بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_04",
+                       "videoFileName":  "العائله/ابنة.mp4",
+                       "aliases":  [
+                                       "الابنة",
+                                       "بنت"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_brother",
+                       "category":  4,
+                       "characterOrText":  "أخ",
+                       "displayName":  "الأخ",
+                       "description":  "فيديو إشارة كلمة (أخ) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الأخ بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_05",
+                       "videoFileName":  "العائله/أخ.mp4",
+                       "aliases":  [
+                                       "اخ",
+                                       "الأخ",
+                                       "الاخ"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_sister",
+                       "category":  4,
+                       "characterOrText":  "أخت",
+                       "displayName":  "الأخت",
+                       "description":  "فيديو إشارة كلمة (أخت) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الأخت بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_06",
+                       "videoFileName":  "العائله/أخت.mp4",
+                       "aliases":  [
+                                       "اخت",
+                                       "الأخت",
+                                       "الاخت"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_grandfather",
+                       "category":  4,
+                       "characterOrText":  "جد",
+                       "displayName":  "الجد",
+                       "description":  "فيديو إشارة كلمة (جد) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الجد بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_07",
+                       "videoFileName":  "العائله/جد.mp4",
+                       "aliases":  [
+                                       "الجد"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_grandmother",
+                       "category":  4,
+                       "characterOrText":  "جدة",
+                       "displayName":  "الجدة",
+                       "description":  "فيديو إشارة كلمة (جدة) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الجدة بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_08",
+                       "videoFileName":  "العائله/جدة.mp4",
+                       "aliases":  [
+                                       "الجدة"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   },
+                   {
+                       "id":  "family_family",
+                       "category":  4,
+                       "characterOrText":  "أسرة",
+                       "displayName":  "الأسرة",
+                       "description":  "فيديو إشارة كلمة (أسرة / عائلة) بلغة الإشارة العربية من قائمة أفراد العائلة.",
+                       "handShapeHint":  "إشارة الأسرة بلغة الإشارة",
+                       "imageResourcePath":  "Signs/Family/family_09",
+                       "videoFileName":  "العائله/أسرة.mp4",
+                       "aliases":  [
+                                       "اسرة",
+                                       "الأسرة",
+                                       "عائلة",
+                                       "العائلة",
+                                       "العائله"
+                                   ],
+                       "isDynamicMotion":  true,
+                       "motionStyle":  "video_clip"
+                   }
+               ]
+}
