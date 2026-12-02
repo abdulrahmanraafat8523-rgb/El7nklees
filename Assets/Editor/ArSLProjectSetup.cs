@@ -24,9 +24,40 @@ namespace ArSL.Editor
         {
             CreateOrUpdateDatabaseAsset();
             CreateOrUpdateMainScene();
+            ConfigureAndroidPlayerSettings();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[ArSL] Setup complete! Open MainScene.unity and press Play.");
+        }
+
+        private static void ConfigureAndroidPlayerSettings()
+        {
+            PlayerSettings.companyName = "SLLS Team";
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.sllsteam.egyptiansignlanguage");
+            PlayerSettings.bundleVersion = "1.0";
+            PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+
+            Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Branding/slls_logo.png");
+            if (iconTex != null)
+            {
+                int[] androidSizes = PlayerSettings.GetIconSizes(NamedBuildTarget.Android, IconKind.Application);
+                if (androidSizes != null && androidSizes.Length > 0)
+                {
+                    Texture2D[] icons = new Texture2D[androidSizes.Length];
+                    for (int i = 0; i < icons.Length; i++) icons[i] = iconTex;
+                    PlayerSettings.SetIcons(NamedBuildTarget.Android, icons, IconKind.Application);
+                }
+            }
         }
 
         [MenuItem("ArSL/Generate SignDatabase ScriptableObject Only")]
@@ -126,6 +157,53 @@ namespace ArSL.Editor
             }
 
             Debug.Log($"[ArSL] Windows build succeeded: {exePath} ({summary.totalSize / (1024f * 1024f):0.00} MB)");
+        }
+
+        [MenuItem("ArSL/Build Android APK (Desktop\\SLLS.apk)")]
+        public static void BuildAndroidAPK()
+        {
+            SetupProject();
+
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
+            {
+                Debug.LogError("[ArSL] Android Build Support is not installed. In Unity Hub -> Installs -> Add modules -> install Android Build Support (OpenJDK + Android SDK & NDK Tools).");
+                if (Application.isBatchMode)
+                    EditorApplication.Exit(1);
+                return;
+            }
+
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+
+            EditorUserBuildSettings.buildAppBundle = false;
+            PlayerSettings.productName = "SLLS";
+            ConfigureAndroidPlayerSettings();
+
+            string desktopDir = System.Environment.GetFolderPath(System.Environment.SpecialFolder.DesktopDirectory);
+            if (string.IsNullOrEmpty(desktopDir))
+                desktopDir = @"C:\Users\abdul\OneDrive\Desktop";
+            Directory.CreateDirectory(desktopDir);
+            string apkPath = Path.Combine(desktopDir, "SLLS.apk");
+
+            BuildPlayerOptions opts = new BuildPlayerOptions
+            {
+                scenes = new[] { MainScenePath },
+                locationPathName = apkPath,
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            BuildSummary summary = report.summary;
+            if (summary.result != BuildResult.Succeeded)
+            {
+                Debug.LogError($"[ArSL] Android APK build failed: {summary.result} ({summary.totalErrors} errors)");
+                if (Application.isBatchMode)
+                    EditorApplication.Exit(1);
+                return;
+            }
+
+            Debug.Log($"[ArSL] Android APK build succeeded: {apkPath} ({summary.totalSize / (1024f * 1024f):0.00} MB)");
         }
     }
 }

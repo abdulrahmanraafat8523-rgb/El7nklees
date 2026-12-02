@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using ArSL.UI;
 using UnityEngine;
@@ -7,15 +9,37 @@ using UnityEngine.Video;
 namespace ArSL.Core
 {
     /// <summary>
-    /// Reusable looping silent MP4 previewer for sign videos stored in StreamingAssets/العائله.
+    /// Reusable looping silent MP4 previewer for sign videos stored in StreamingAssets or Resources/SignVideos.
     /// Keeps the underlying fallback sprite visible until the first video frame is ready.
     /// </summary>
     public class SignVideoPreview : MonoBehaviour
     {
+        private static readonly Dictionary<string, string> ResourceClipMap =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "ايام_الاسبوع/السبت.mp4", "SignVideos/day_saturday" },
+                { "ايام_الاسبوع/الأحد.mp4", "SignVideos/day_sunday" },
+                { "ايام_الاسبوع/الاثنين.mp4", "SignVideos/day_monday" },
+                { "ايام_الاسبوع/الثلاثاء.mp4", "SignVideos/day_tuesday" },
+                { "ايام_الاسبوع/الأربعاء.mp4", "SignVideos/day_wednesday" },
+                { "ايام_الاسبوع/الخميس.mp4", "SignVideos/day_thursday" },
+                { "ايام_الاسبوع/الجمعة.mp4", "SignVideos/day_friday" },
+                { "العائله/أب.mp4", "SignVideos/fam_father" },
+                { "العائله/أم.mp4", "SignVideos/fam_mother" },
+                { "العائله/ابن.mp4", "SignVideos/fam_son" },
+                { "العائله/ابنة.mp4", "SignVideos/fam_daughter" },
+                { "العائله/أخ.mp4", "SignVideos/fam_brother" },
+                { "العائله/أخت.mp4", "SignVideos/fam_sister" },
+                { "العائله/جد.mp4", "SignVideos/fam_grandfather" },
+                { "العائله/جدة.mp4", "SignVideos/fam_grandmother" },
+                { "العائله/أسرة.mp4", "SignVideos/fam_family" },
+            };
+
         private VideoPlayer _player;
         private RawImage _rawImage;
         private RenderTexture _renderTexture;
         private string _currentPath;
+        private VideoClip _currentClip;
 
         public static SignVideoPreview AttachTo(Transform container, float padding = 10f)
         {
@@ -63,28 +87,73 @@ namespace ArSL.Core
                 return false;
             }
 
-            string path = ResolveVideoPath(videoFileName);
+            VideoClip clip = null;
+            string path = null;
+#if !(UNITY_ANDROID && !UNITY_EDITOR)
+            path = ResolveVideoPath(videoFileName);
+#endif
             if (string.IsNullOrEmpty(path))
+                clip = ResolveResourceClip(videoFileName);
+
+            if (string.IsNullOrEmpty(path) && clip == null)
+                path = ResolveVideoPath(videoFileName);
+
+            if (string.IsNullOrEmpty(path) && clip == null)
             {
                 Stop();
                 return false;
             }
 
-            if (_currentPath == path && gameObject.activeSelf && _player.isPlaying)
+            string targetKey = !string.IsNullOrEmpty(path) ? path : clip.name;
+            if (_currentPath == targetKey && _currentClip == clip && gameObject.activeSelf && _player.isPlaying)
                 return true;
 
-            _currentPath = path;
+            _currentPath = targetKey;
+            _currentClip = clip;
             gameObject.SetActive(true);
             _rawImage.enabled = false;
             _player.Stop();
-            _player.url = path;
+
+            if (!string.IsNullOrEmpty(path))
+            {
+                _player.clip = null;
+                _player.source = VideoSource.Url;
+                _player.url = path;
+            }
+            else
+            {
+                _player.url = string.Empty;
+                _player.source = VideoSource.VideoClip;
+                _player.clip = clip;
+            }
+
             _player.Prepare();
             return true;
+        }
+
+        private static VideoClip ResolveResourceClip(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+                return null;
+
+            string key = fileName.Replace('\\', '/').TrimStart('/');
+            if (ResourceClipMap.TryGetValue(key, out string resPath))
+                return Resources.Load<VideoClip>(resPath);
+
+            string fileOnly = Path.GetFileName(key);
+            foreach (var kv in ResourceClipMap)
+            {
+                if (string.Equals(Path.GetFileName(kv.Key), fileOnly, StringComparison.OrdinalIgnoreCase))
+                    return Resources.Load<VideoClip>(kv.Value);
+            }
+
+            return null;
         }
 
         public void Stop()
         {
             _currentPath = null;
+            _currentClip = null;
             if (_player != null)
                 _player.Stop();
             if (_rawImage != null)

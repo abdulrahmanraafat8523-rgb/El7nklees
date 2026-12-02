@@ -18,6 +18,10 @@ namespace ArSL.Core
             if (_cachedArabicFont != null)
                 return _cachedArabicFont;
 
+            _cachedArabicFont = Resources.Load<Font>("Fonts/arabic_ui");
+            if (_cachedArabicFont != null)
+                return _cachedArabicFont;
+
             string[] preferredFonts =
             {
                 "Tahoma",

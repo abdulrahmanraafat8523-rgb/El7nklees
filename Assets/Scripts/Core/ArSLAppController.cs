@@ -42,6 +42,10 @@ namespace ArSL.Core
         private Button _navStatsBtn;
 
         private Text _sidebarStatsText;
+        private RectTransform _safeAreaRoot;
+        private Rect _lastSafeArea;
+        private Vector2Int _lastScreenSize;
+        private AppSection _currentSection = AppSection.Home;
 
         private bool _initialized;
 
@@ -55,6 +59,8 @@ namespace ArSL.Core
             if (_initialized) return;
             _initialized = true;
 
+            ConfigurePlatformDisplay();
+
             _db = SignDatabaseService.LoadDefault();
             _progress = new ProgressManager();
             _progress.OnProgressChanged += RefreshHomeStats;
@@ -62,9 +68,71 @@ namespace ArSL.Core
             EnsureCameraAndEventSystem();
             Canvas canvas = EnsureRootCanvas();
             BuildOption1ShellUI(canvas.transform);
+            ApplySafeAreaIfNeeded(force: true);
 
             ShowSection(AppSection.Home);
             RefreshHomeStats();
+        }
+
+        private static void ConfigurePlatformDisplay()
+        {
+#if UNITY_ANDROID || UNITY_IOS
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+#endif
+        }
+
+        private void Update()
+        {
+            if (!_initialized) return;
+
+            ApplySafeAreaIfNeeded(force: false);
+
+            if (WasBackPressed())
+            {
+                if (_aboutModal != null && _aboutModal.activeSelf)
+                    ShowAboutModal(false);
+                else if (_currentSection != AppSection.Home)
+                    ShowSection(AppSection.Home);
+#if UNITY_ANDROID && !UNITY_EDITOR
+                else
+                    Application.Quit();
+#endif
+            }
+        }
+
+        private static bool WasBackPressed()
+        {
+#if ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.Escape);
+#else
+            return false;
+#endif
+        }
+
+        private void ApplySafeAreaIfNeeded(bool force)
+        {
+            if (_safeAreaRoot == null || Screen.width <= 0 || Screen.height <= 0)
+                return;
+
+            Rect safe = Screen.safeArea;
+            Vector2Int size = new Vector2Int(Screen.width, Screen.height);
+            if (!force && safe == _lastSafeArea && size == _lastScreenSize)
+                return;
+
+            _lastSafeArea = safe;
+            _lastScreenSize = size;
+
+            Vector2 anchorMin = new Vector2(safe.xMin / size.x, safe.yMin / size.y);
+            Vector2 anchorMax = new Vector2(safe.xMax / size.x, safe.yMax / size.y);
+            _safeAreaRoot.anchorMin = anchorMin;
+            _safeAreaRoot.anchorMax = anchorMax;
+            _safeAreaRoot.offsetMin = Vector2.zero;
+            _safeAreaRoot.offsetMax = Vector2.zero;
         }
 
         private static void EnsureCameraAndEventSystem()
@@ -131,8 +199,11 @@ namespace ArSL.Core
             Image rootBg = UiTheme.CreatePanel("Background", canvasTransform, UiTheme.BgPage);
             UiTheme.StretchFill(rootBg.rectTransform);
 
+            _safeAreaRoot = UiTheme.CreateRect("SafeAreaRoot", rootBg.transform);
+            UiTheme.StretchFill(_safeAreaRoot);
+
             // Right-Hand Navigation Sidebar (252px wide)
-            Image sidebar = UiTheme.CreatePanel("RightSidebar", rootBg.transform, UiTheme.CardWhite);
+            Image sidebar = UiTheme.CreatePanel("RightSidebar", _safeAreaRoot, UiTheme.CardWhite);
             sidebar.rectTransform.anchorMin = new Vector2(1, 0);
             sidebar.rectTransform.anchorMax = new Vector2(1, 1);
             sidebar.rectTransform.pivot = new Vector2(1, 0.5f);
@@ -186,7 +257,7 @@ namespace ArSL.Core
             _sidebarStatsText = UiTheme.CreateArabicText("SideStatsText", sideStatsCard.transform, string.Empty, 15, TextAnchor.MiddleCenter, UiTheme.TextDark, FontStyle.Bold);
             UiTheme.StretchFill(_sidebarStatsText.rectTransform, 10f);
 
-            RectTransform contentRoot = UiTheme.CreateRect("ContentContainer", rootBg.transform);
+            RectTransform contentRoot = UiTheme.CreateRect("ContentContainer", _safeAreaRoot);
             contentRoot.anchorMin = Vector2.zero;
             contentRoot.anchorMax = Vector2.one;
             contentRoot.offsetMin = Vector2.zero;
@@ -469,6 +540,7 @@ namespace ArSL.Core
 
         public void ShowSection(AppSection section)
         {
+            _currentSection = section;
             if (section != AppSection.Learn)
                 _learnController?.StopVideoPlayback();
             if (section != AppSection.Quiz)
