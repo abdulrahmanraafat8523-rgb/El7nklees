@@ -90,6 +90,7 @@ namespace ArSL.Editor
             PlayerSettings.defaultScreenHeight = 720;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.resizableWindow = true;
+            PlayerSettings.runInBackground = true;
 
             Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Branding/slls_logo.png");
             if (iconTex != null)

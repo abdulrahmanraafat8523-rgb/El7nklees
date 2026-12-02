@@ -292,9 +292,9 @@ namespace ArSL.Core
             heroTitle.gameObject.AddComponent<LayoutElement>().preferredHeight = 42f;
 
             Text heroDesc = UiTheme.CreateArabicText("HeroDesc", heroInfo,
-                "منصة تفاعلية لتعلّم الحروف الأبجدية والأرقام وأيام الأسبوع وأفراد العائلة بلغة الإشارة، مع اختبارات تفاعلية وحفظ تلقائي للمستوى بدون صوت.",
-                17, TextAnchor.MiddleRight, UiTheme.TextMuted);
-            heroDesc.gameObject.AddComponent<LayoutElement>().preferredHeight = 76f;
+                "لغة الإشارة جسر للتواصل — نحو عالم بلا حواجز",
+                20, TextAnchor.MiddleRight, UiTheme.TextMuted, FontStyle.Bold);
+            heroDesc.gameObject.AddComponent<LayoutElement>().preferredHeight = 64f;
 
             RectTransform ctaRow = UiTheme.CreateRect("CtaRow", heroInfo);
             ctaRow.gameObject.AddComponent<LayoutElement>().preferredHeight = 48f;
@@ -388,7 +388,7 @@ namespace ArSL.Core
             dialog.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
             dialog.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             dialog.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            dialog.rectTransform.sizeDelta = new Vector2(640f, 510f);
+            dialog.rectTransform.sizeDelta = new Vector2(680f, 575f);
 
             // Prevent clicks inside the white card from closing the overlay
             dialog.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
@@ -416,12 +416,15 @@ namespace ArSL.Core
             headerTitle.rectTransform.offsetMax = Vector2.zero;
 
             Image infoCard = UiTheme.CreateRoundedCard("ProjectInfoBox", dialog.transform, UiTheme.SoftBlueTint, radius: 14, withShadow: false, withBorder: false);
-            infoCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 112f;
+            infoCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 156f;
             Text infoTxt = UiTheme.CreateArabicText("ProjectInfoTxt", infoCard.transform,
-                "Sign Language Learning System (SLLS)\n" +
-                "تطبيق تعليمي تفاعلي لتعلّم واختبار لغة الإشارة العربية بدون صوت، يضم 56 إشارة (30 حرفاً، الأرقام 0–9، 7 أيام أسبوع، و9 كلمات للعائلة) مع 5 اختبارات وحفظ تلقائي للمستوى.",
-                15, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
-            UiTheme.StretchFill(infoTxt.rectTransform, 12f);
+                "هذا برنامج يعلّم لغة الإشارة المصرية مثل\n" +
+                "(الحروف والأرقام وأيام الأسبوع والأسرة).\n" +
+                "يهدف لكسر حاجز التواصل مع الصم وضعاف السمع،\n" +
+                "ويوفّر تدريبات بصرية تفاعلية متدرّجة بدون صوت،\n" +
+                "مع تقييم ذاتي مستمر وحفظ للمستوى بدون إنترنت.",
+                14, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
+            UiTheme.StretchFill(infoTxt.rectTransform, 14f);
 
             Text teamHeading = UiTheme.CreateArabicText("TeamHeading", dialog.transform, "أعضاء فريق العمل (7 أعضاء):", 18, TextAnchor.MiddleRight, UiTheme.PrimaryBlue, FontStyle.Bold);
             teamHeading.gameObject.AddComponent<LayoutElement>().preferredHeight = 32f;
