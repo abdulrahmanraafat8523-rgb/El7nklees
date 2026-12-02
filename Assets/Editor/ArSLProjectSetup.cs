@@ -2,6 +2,8 @@ using System.IO;
 using ArSL.Core;
 using ArSL.Data;
 using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -75,6 +77,54 @@ namespace ArSL.Editor
             };
 
             Debug.Log($"[ArSL] Created {MainScenePath} and added to Build Settings.");
+        }
+
+        [MenuItem("ArSL/Build Windows Standalone (Desktop\\SLLS)")]
+        public static void BuildWindowsStandalone()
+        {
+            SetupProject();
+
+            PlayerSettings.productName = "Sign Language Learning System (SLLS)";
+            PlayerSettings.companyName = "SLLS Team";
+            PlayerSettings.defaultScreenWidth = 1280;
+            PlayerSettings.defaultScreenHeight = 720;
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.resizableWindow = true;
+
+            Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Branding/slls_logo.png");
+            if (iconTex != null)
+            {
+                int[] sizes = PlayerSettings.GetIconSizes(NamedBuildTarget.Standalone, IconKind.Application);
+                if (sizes != null && sizes.Length > 0)
+                {
+                    Texture2D[] icons = new Texture2D[sizes.Length];
+                    for (int i = 0; i < icons.Length; i++) icons[i] = iconTex;
+                    PlayerSettings.SetIcons(NamedBuildTarget.Standalone, icons, IconKind.Application);
+                }
+            }
+
+            string outDir = @"C:\Users\abdul\Desktop\SLLS";
+            Directory.CreateDirectory(outDir);
+            string exePath = Path.Combine(outDir, "SLLS.exe");
+
+            BuildPlayerOptions opts = new BuildPlayerOptions
+            {
+                scenes = new[] { MainScenePath },
+                locationPathName = exePath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            BuildSummary summary = report.summary;
+            if (summary.result != BuildResult.Succeeded)
+            {
+                Debug.LogError($"[ArSL] Windows build failed: {summary.result} ({summary.totalErrors} errors)");
+                EditorApplication.Exit(1);
+                return;
+            }
+
+            Debug.Log($"[ArSL] Windows build succeeded: {exePath} ({summary.totalSize / (1024f * 1024f):0.00} MB)");
         }
     }
 }
