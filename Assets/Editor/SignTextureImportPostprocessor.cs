@@ -11,7 +11,8 @@ namespace ArSL.Editor
     {
         private void OnPreprocessTexture()
         {
-            if (!assetPath.Replace('\\', '/').Contains("Assets/Resources/Signs/"))
+            string normalized = assetPath.Replace('\\', '/');
+            if (!normalized.Contains("Assets/Resources/Signs/") && !normalized.Contains("Assets/Resources/Branding/"))
                 return;
 
             TextureImporter importer = (TextureImporter)assetImporter;

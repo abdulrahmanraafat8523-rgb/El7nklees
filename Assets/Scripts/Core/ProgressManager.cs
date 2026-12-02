@@ -109,6 +109,11 @@ namespace ArSL.Core
             OnProgressChanged?.Invoke();
         }
 
+        public void ForceSave()
+        {
+            Save();
+        }
+
         private void Save()
         {
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(_data));

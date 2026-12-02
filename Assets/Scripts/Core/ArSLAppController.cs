@@ -1,6 +1,7 @@
 using ArSL.Data;
 using ArSL.Features.Learn;
 using ArSL.Features.Quiz;
+using ArSL.Features.Stats;
 using ArSL.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,7 +13,8 @@ namespace ArSL.Core
     {
         Home,
         Learn,
-        Quiz
+        Quiz,
+        Stats
     }
 
     /// <summary>
@@ -27,16 +29,19 @@ namespace ArSL.Core
         private GameObject _homePanel;
         private GameObject _learnPanel;
         private GameObject _quizPanel;
+        private GameObject _statsPanel;
+        private GameObject _aboutModal;
 
         private LearnModuleController _learnController;
         private QuizModuleController _quizController;
+        private StatsModuleController _statsController;
 
         private Button _navHomeBtn;
         private Button _navLearnBtn;
         private Button _navQuizBtn;
+        private Button _navStatsBtn;
 
         private Text _sidebarStatsText;
-        private Text _homeStatsText;
 
         private bool _initialized;
 
@@ -168,10 +173,16 @@ namespace ArSL.Core
             _navQuizBtn = UiTheme.CreateButton("NavQuiz", sidebar.transform, "الاختبارات والتدريب", UiTheme.CardWhite, () => ShowSection(AppSection.Quiz), 18, UiTheme.TextDark, 14);
             _navQuizBtn.gameObject.AddComponent<LayoutElement>().preferredHeight = 54f;
 
+            _navStatsBtn = UiTheme.CreateButton("NavStats", sidebar.transform, "الإحصائيات والمستوى", UiTheme.CardWhite, () => ShowSection(AppSection.Stats), 18, UiTheme.TextDark, 14);
+            _navStatsBtn.gameObject.AddComponent<LayoutElement>().preferredHeight = 54f;
+
             UiTheme.CreateRect("FlexSpacer", sidebar.transform).gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
             Image sideStatsCard = UiTheme.CreateRoundedCard("SidebarStats", sidebar.transform, UiTheme.PreviewSurface, radius: 16, withShadow: false, withBorder: true);
             sideStatsCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 104f;
+            Button sideStatsBtn = sideStatsCard.gameObject.AddComponent<Button>();
+            sideStatsBtn.targetGraphic = sideStatsCard;
+            sideStatsBtn.onClick.AddListener(() => ShowSection(AppSection.Stats));
             _sidebarStatsText = UiTheme.CreateArabicText("SideStatsText", sideStatsCard.transform, string.Empty, 15, TextAnchor.MiddleCenter, UiTheme.TextDark, FontStyle.Bold);
             UiTheme.StretchFill(_sidebarStatsText.rectTransform, 10f);
 
@@ -196,6 +207,17 @@ namespace ArSL.Core
             UiTheme.StretchFill(_quizPanel.GetComponent<RectTransform>());
             _quizController = _quizPanel.AddComponent<QuizModuleController>();
             _quizController.BuildUI(_quizPanel.transform, _db, _progress);
+
+            _statsPanel = UiTheme.CreateRect("StatsSection", contentRoot).gameObject;
+            UiTheme.StretchFill(_statsPanel.GetComponent<RectTransform>());
+            _statsController = _statsPanel.AddComponent<StatsModuleController>();
+            _statsController.BuildUI(_statsPanel.transform, _db, _progress, tab =>
+            {
+                ShowSection(AppSection.Learn);
+                _learnController.SelectTab(tab);
+            });
+
+            _aboutModal = BuildAboutModal(canvasTransform);
         }
 
         private GameObject BuildHomePanel(Transform parent)
@@ -214,27 +236,44 @@ namespace ArSL.Core
             RectTransform heroInner = UiTheme.CreateRect("HeroInner", hero.transform);
             UiTheme.StretchFill(heroInner, 18f);
 
-            Image showcaseBox = UiTheme.CreateRoundedCard("HeroShowcaseBox", heroInner, UiTheme.PreviewSurface, radius: 18, withShadow: false, withBorder: true);
-            showcaseBox.rectTransform.anchorMin = new Vector2(0f, 0.02f);
-            showcaseBox.rectTransform.anchorMax = new Vector2(0.42f, 0.98f);
-            showcaseBox.rectTransform.offsetMin = Vector2.zero;
-            showcaseBox.rectTransform.offsetMax = Vector2.zero;
+            // Corner Info & Team button (Top-Left of Home Hero)
+            Button aboutBtn = UiTheme.CreateButton("AboutProjectBtn", heroInner, "عن المشروع والفريق", UiTheme.SoftBlueTint, () => ShowAboutModal(true), 14, UiTheme.PrimaryBlue, 12);
+            RectTransform aboutRect = aboutBtn.GetComponent<RectTransform>();
+            aboutRect.anchorMin = new Vector2(0f, 0.84f);
+            aboutRect.anchorMax = new Vector2(0.24f, 1f);
+            aboutRect.offsetMin = Vector2.zero;
+            aboutRect.offsetMax = Vector2.zero;
 
-            GridLayoutGroup sampleGrid = showcaseBox.gameObject.AddComponent<GridLayoutGroup>();
-            sampleGrid.padding = new RectOffset(14, 14, 14, 14);
-            sampleGrid.spacing = new Vector2(10f, 10f);
-            sampleGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            sampleGrid.constraintCount = 2;
-            sampleGrid.cellSize = new Vector2(165f, 108f);
-            sampleGrid.childAlignment = TextAnchor.MiddleCenter;
+            // Clean Brand Logo Showcase (no sign photos on Home)
+            Image logoBox = UiTheme.CreateRoundedCard("HeroLogoBox", heroInner, UiTheme.PreviewSurface, radius: 18, withShadow: false, withBorder: true);
+            logoBox.rectTransform.anchorMin = new Vector2(0f, 0.02f);
+            logoBox.rectTransform.anchorMax = new Vector2(0.36f, 0.80f);
+            logoBox.rectTransform.offsetMin = Vector2.zero;
+            logoBox.rectTransform.offsetMax = Vector2.zero;
 
-            AddHeroSamplePhoto(showcaseBox.transform, _db.FindCharacterSign("ا"));
-            AddHeroSamplePhoto(showcaseBox.transform, _db.FindCharacterSign("ب"));
-            AddHeroSamplePhoto(showcaseBox.transform, _db.FindCharacterSign("1"));
-            AddHeroSamplePhoto(showcaseBox.transform, _db.FindCharacterSign("5"));
+            Image logoImg = UiTheme.CreatePanel("SllsLogo", logoBox.transform, Color.white);
+            logoImg.preserveAspect = true;
+            UiTheme.StretchFill(logoImg.rectTransform, 18f);
+            Sprite logoSprite = Resources.Load<Sprite>("Branding/slls_logo");
+            if (logoSprite == null)
+            {
+                Texture2D tex = Resources.Load<Texture2D>("Branding/slls_logo");
+                if (tex != null)
+                    logoSprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+            }
+            if (logoSprite != null)
+            {
+                logoImg.sprite = logoSprite;
+            }
+            else
+            {
+                logoImg.gameObject.SetActive(false);
+                Text fallbackLogo = UiTheme.CreateArabicText("LogoFallback", logoBox.transform, "SLLS", 46, TextAnchor.MiddleCenter, UiTheme.PrimaryBlue, FontStyle.Bold);
+                UiTheme.StretchFill(fallbackLogo.rectTransform, 12f);
+            }
 
             RectTransform heroInfo = UiTheme.CreateRect("HeroInfo", heroInner);
-            heroInfo.anchorMin = new Vector2(0.45f, 0.04f);
+            heroInfo.anchorMin = new Vector2(0.39f, 0.04f);
             heroInfo.anchorMax = new Vector2(1f, 0.96f);
             heroInfo.offsetMin = Vector2.zero;
             heroInfo.offsetMax = Vector2.zero;
@@ -246,14 +285,14 @@ namespace ArSL.Core
 
             Image pillTag = UiTheme.CreateRoundedCard("HeroPill", heroInfo, UiTheme.SoftBlueTint, radius: 12, withShadow: false, withBorder: false);
             pillTag.gameObject.AddComponent<LayoutElement>().preferredHeight = 34f;
-            Text pillTxt = UiTheme.CreateArabicText("PillTxt", pillTag.transform, "أهلاً بك في SLLS — نظام تعليم لغة الإشارة العربية", 16, TextAnchor.MiddleCenter, UiTheme.PrimaryBlue, FontStyle.Bold);
+            Text pillTxt = UiTheme.CreateArabicText("PillTxt", pillTag.transform, "SLLS — نظام تعليم لغة الإشارة العربية", 16, TextAnchor.MiddleCenter, UiTheme.PrimaryBlue, FontStyle.Bold);
             UiTheme.StretchFill(pillTxt.rectTransform, 4f);
 
-            Text heroTitle = UiTheme.CreateArabicText("HeroTitle", heroInfo, "تعلّم الحروف والأرقام والأيام والعائلة", 26, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
+            Text heroTitle = UiTheme.CreateArabicText("HeroTitle", heroInfo, "Sign Language Learning System (SLLS)", 24, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
             heroTitle.gameObject.AddComponent<LayoutElement>().preferredHeight = 42f;
 
             Text heroDesc = UiTheme.CreateArabicText("HeroDesc", heroInfo,
-                "تصفّح صور الحروف الـ 30 والأرقام وأيام الأسبوع وفيديوهات أفراد العائلة مع شرح واضح، واختبر مستواك عبر اختبارات تفاعلية وتحدي كتابة الأسماء بدون صوت.",
+                "منصة تفاعلية لتعلّم الحروف الأبجدية والأرقام وأيام الأسبوع وأفراد العائلة بلغة الإشارة، مع اختبارات تفاعلية وحفظ تلقائي للمستوى بدون صوت.",
                 17, TextAnchor.MiddleRight, UiTheme.TextMuted);
             heroDesc.gameObject.AddComponent<LayoutElement>().preferredHeight = 76f;
 
@@ -266,11 +305,6 @@ namespace ArSL.Core
 
             UiTheme.CreateButton("HeroQuizBtn", ctaRow, "تحدي الاختبارات", UiTheme.MintEmerald, () => ShowSection(AppSection.Quiz), 17, Color.white, 14);
             UiTheme.CreateButton("HeroLearnBtn", ctaRow, "ابدأ الدروس الآن", UiTheme.PrimaryBlue, () => ShowSection(AppSection.Learn), 17, Color.white, 14);
-
-            Image statsCard = UiTheme.CreateRoundedCard("StatsCard", home, UiTheme.CardWhite, radius: 16);
-            statsCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 60f;
-            _homeStatsText = UiTheme.CreateArabicText("StatsText", statsCard.transform, string.Empty, 18, TextAnchor.MiddleCenter, UiTheme.TextDark, FontStyle.Bold);
-            UiTheme.StretchFill(_homeStatsText.rectTransform, 10f);
 
             // Clean 4x2 Module Cards Grid (Learn + Quizzes)
             RectTransform cardsRow = UiTheme.CreateRect("QuickCardsRow", home);
@@ -336,13 +370,77 @@ namespace ArSL.Core
             return home.gameObject;
         }
 
-        private static void AddHeroSamplePhoto(Transform parent, SignEntry entry)
+        private void ShowAboutModal(bool show)
         {
-            Image card = UiTheme.CreateRoundedCard($"Sample_{entry?.id}", parent, UiTheme.CardWhite, radius: 12, withShadow: true, withBorder: true);
-            Image img = UiTheme.CreatePanel("Photo", card.transform, Color.white);
-            img.preserveAspect = true;
-            img.sprite = SignVisualProvider.GetSignSprite(entry);
-            UiTheme.StretchFill(img.rectTransform, 6f);
+            if (_aboutModal != null)
+                _aboutModal.SetActive(show);
+        }
+
+        private GameObject BuildAboutModal(Transform canvasTransform)
+        {
+            Image overlay = UiTheme.CreatePanel("AboutOverlay", canvasTransform, new Color(0.059f, 0.090f, 0.165f, 0.50f));
+            UiTheme.StretchFill(overlay.rectTransform);
+            Button dismissBtn = overlay.gameObject.AddComponent<Button>();
+            dismissBtn.transition = Selectable.Transition.None;
+            dismissBtn.onClick.AddListener(() => ShowAboutModal(false));
+
+            Image dialog = UiTheme.CreateRoundedCard("AboutDialog", overlay.transform, UiTheme.CardWhite, radius: 22);
+            dialog.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+            dialog.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            dialog.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            dialog.rectTransform.sizeDelta = new Vector2(640f, 510f);
+
+            // Prevent clicks inside the white card from closing the overlay
+            dialog.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
+
+            VerticalLayoutGroup vlg = dialog.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(22, 22, 18, 18);
+            vlg.spacing = 12f;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            RectTransform headerRow = UiTheme.CreateRect("AboutHeader", dialog.transform);
+            headerRow.gameObject.AddComponent<LayoutElement>().preferredHeight = 46f;
+
+            Button closeBtn = UiTheme.CreateButton("CloseAboutBtn", headerRow, "✕ إغلاق", UiTheme.SoftRedTint, () => ShowAboutModal(false), 15, UiTheme.ErrorRed, 12);
+            RectTransform closeRect = closeBtn.GetComponent<RectTransform>();
+            closeRect.anchorMin = new Vector2(0f, 0.05f);
+            closeRect.anchorMax = new Vector2(0.22f, 0.95f);
+            closeRect.offsetMin = Vector2.zero;
+            closeRect.offsetMax = Vector2.zero;
+
+            Text headerTitle = UiTheme.CreateArabicText("AboutTitle", headerRow, "عن المشروع وفريق العمل", 22, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
+            headerTitle.rectTransform.anchorMin = new Vector2(0.24f, 0f);
+            headerTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
+            headerTitle.rectTransform.offsetMin = Vector2.zero;
+            headerTitle.rectTransform.offsetMax = Vector2.zero;
+
+            Image infoCard = UiTheme.CreateRoundedCard("ProjectInfoBox", dialog.transform, UiTheme.SoftBlueTint, radius: 14, withShadow: false, withBorder: false);
+            infoCard.gameObject.AddComponent<LayoutElement>().preferredHeight = 112f;
+            Text infoTxt = UiTheme.CreateArabicText("ProjectInfoTxt", infoCard.transform,
+                "Sign Language Learning System (SLLS)\n" +
+                "تطبيق تعليمي تفاعلي لتعلّم واختبار لغة الإشارة العربية بدون صوت، يضم 56 إشارة (30 حرفاً، الأرقام 0–9، 7 أيام أسبوع، و9 كلمات للعائلة) مع 5 اختبارات وحفظ تلقائي للمستوى.",
+                15, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
+            UiTheme.StretchFill(infoTxt.rectTransform, 12f);
+
+            Text teamHeading = UiTheme.CreateArabicText("TeamHeading", dialog.transform, "أعضاء فريق العمل (7 أعضاء):", 18, TextAnchor.MiddleRight, UiTheme.PrimaryBlue, FontStyle.Bold);
+            teamHeading.gameObject.AddComponent<LayoutElement>().preferredHeight = 32f;
+
+            Image teamBox = UiTheme.CreateRoundedCard("TeamListBox", dialog.transform, UiTheme.PreviewSurface, radius: 14, withShadow: false, withBorder: true);
+            teamBox.gameObject.AddComponent<LayoutElement>().preferredHeight = 250f;
+            Text teamTxt = UiTheme.CreateArabicText("TeamNamesTxt", teamBox.transform,
+                "1. عبدالرحمن رافت احمد\n" +
+                "2. عبدالعزيز جمال عبدالعزيز\n" +
+                "3. محمد علي محمد\n" +
+                "4. محمود يحيي سيد\n" +
+                "5. عبدالله مصطفى أحمد\n" +
+                "6. معتز حمدي عباس\n" +
+                "7. محمد عبد الخالق محمد",
+                17, TextAnchor.MiddleRight, UiTheme.TextDark, FontStyle.Bold);
+            UiTheme.StretchFill(teamTxt.rectTransform, 14f);
+
+            overlay.gameObject.SetActive(false);
+            return overlay.gameObject;
         }
 
         private static void CreateHomeCard(Transform parent, string title, string subtitle, Color accentColor, UnityEngine.Events.UnityAction onClick)
@@ -376,10 +474,17 @@ namespace ArSL.Core
             _homePanel.SetActive(section == AppSection.Home);
             _learnPanel.SetActive(section == AppSection.Learn);
             _quizPanel.SetActive(section == AppSection.Quiz);
+            _statsPanel.SetActive(section == AppSection.Stats);
+
+            if (section == AppSection.Learn)
+                _learnController?.RefreshView();
+            if (section == AppSection.Stats)
+                _statsController?.RefreshStats();
 
             SetNavPill(_navHomeBtn, section == AppSection.Home);
             SetNavPill(_navLearnBtn, section == AppSection.Learn);
             SetNavPill(_navQuizBtn, section == AppSection.Quiz);
+            SetNavPill(_navStatsBtn, section == AppSection.Stats);
         }
 
         private static void SetNavPill(Button btn, bool active)
@@ -395,15 +500,11 @@ namespace ArSL.Core
             if (_progress == null || _db == null) return;
 
             int totalSigns = _db.Letters.Count + _db.Numbers.Count + _db.Days.Count + _db.Family.Count;
-            string stats =
-                $"الإشارات المتعلَّمة: {_progress.LearnedCount} / {totalSigns}   |   " +
-                $"الاختبارات المكتملة: {_progress.TotalQuizzesCompleted}   |   " +
-                $"دقة الاختبارات: {_progress.OverallAccuracyPercent:0}%   |   " +
-                $"أفضل تتابع: {_progress.BestQuizStreak}";
-            UiTheme.SetArabicText(_homeStatsText, stats);
-
             string sideStats = $"تقدمك\n{_progress.LearnedCount} / {totalSigns} إشارة\nالدقة: {_progress.OverallAccuracyPercent:0}%";
             UiTheme.SetArabicText(_sidebarStatsText, sideStats);
+
+            if (_statsController != null)
+                _statsController.RefreshStats();
         }
 
         private void OnDestroy()

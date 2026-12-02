@@ -311,6 +311,12 @@ namespace ArSL.Features.Learn
             _videoPreview?.Stop();
         }
 
+        public void RefreshView()
+        {
+            if (_db != null && _progress != null)
+                RebuildItemList();
+        }
+
         private void StartQuizForCurrentTab()
         {
             SignCategory category = _activeTab == LearnTab.Numbers
